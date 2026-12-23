@@ -54,7 +54,7 @@ export function Answering({ view }: { view: View }) {
               <p className="question stage-q">{q.text}</p>
               {me && !view.sent ? <Writer initial={view.answer} /> : (
                 <>
-                  <LiveText text={live} sent={view.sent} placeholder={view.sent ? undefined : 'Думает'} />
+                  <LiveText text={live} sent={view.sent} caret={false} placeholder={view.sent ? undefined : `${center.name} думает`} />
                   <div className="stage-foot">
                     {me ? null : (
                       <div className="react" role="group" aria-label="Реакции">

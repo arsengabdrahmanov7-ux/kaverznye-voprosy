@@ -69,7 +69,9 @@ export function LiveText({ text, sent = false, caret = true, zoom = 1, placehold
 
   // Если даже мелкий текст не влез, держим на виду место, где печатают.
   useLayoutEffect(() => {
-    const el = box.current!, c = cursor.current;
+    const el = box.current!;
+    // У зрителей курсор скрыт и места не занимает, поэтому смотрим на букву перед ним.
+    const c = cursor.current?.previousElementSibling as HTMLElement | null;
     if (c && el.scrollHeight > el.clientHeight + 1) el.scrollTop = c.offsetTop - el.clientHeight * 0.7;
   }, [text, size]);
 

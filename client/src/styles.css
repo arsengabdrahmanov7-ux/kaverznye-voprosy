@@ -87,7 +87,7 @@ main { position: relative; flex: 1; min-height: 0; }
 .live[data-sent] .live-line { font-variation-settings: 'SHRP' 0; }
 .live-ghosts { position: absolute; inset: 0; pointer-events: none; }
 .live-ghosts span { position: absolute; color: var(--accent); white-space: pre; }
-.live-placeholder { position: absolute; left: .18em; color: var(--muted); font-weight: 300; letter-spacing: -.035em; line-height: 1.1; animation: breathe 2.4s ease-in-out infinite; }
+.live-placeholder { position: absolute; left: 0; color: var(--muted); font-weight: 300; letter-spacing: -.035em; line-height: 1.1; animation: breathe 2.4s ease-in-out infinite; }
 @keyframes breathe { 50% { opacity: .45; } }
 .ink { animation: ink .55s ease-out; }
 @keyframes ink { from { color: var(--accent); opacity: .2; } 35% { color: var(--accent); opacity: 1; } }
