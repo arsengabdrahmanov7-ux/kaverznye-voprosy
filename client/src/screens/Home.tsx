@@ -48,7 +48,7 @@ export function Home({ onCreate, onCode }: { onCreate: () => void; onCode: () =>
       <h1 className="sr">Каверзные вопросы</h1>
       <div className="home-demo" aria-hidden="true">
         <p className="question">{demo.q}</p>
-        <LiveText text={demo.text} sent={demo.sent} max={190} />
+        <LiveText text={demo.text} sent={demo.sent} zoom={1.5} />
       </div>
       <div className="home-foot">
         <p>Друзья задают вопросы анонимно. Ты отвечаешь, и все видят каждую букву, даже стёртую.</p>

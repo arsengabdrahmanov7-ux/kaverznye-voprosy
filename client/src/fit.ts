@@ -1,10 +1,12 @@
 import { useLayoutEffect, useState, type RefObject } from 'react';
 
-const WORD_MIN = 26;
+const WORD_MIN = 22;
+/** Обычный кегль ответа: около 31px на телефоне и 58px на широком экране. */
+const base = (width: number) => Math.min(58, 22 + width * 0.029);
 
 /** Самый крупный кегль, при котором весь текст помещается в рамку. */
-export function useFit(box: RefObject<HTMLElement | null>, text: string, max: number, min: number): number {
-  const [size, setSize] = useState(max);
+export function useFit(box: RefObject<HTMLElement | null>, text: string, zoom: number, min: number): number {
+  const [size, setSize] = useState(32);
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -27,7 +29,7 @@ export function useFit(box: RefObject<HTMLElement | null>, text: string, max: nu
       };
       // Сначала уменьшаем, не разрывая слов. Рвём слово, только если иначе станет слишком мелко.
       mirror.style.overflowWrap = 'normal';
-      const top = Math.min(max, Math.max(WORD_MIN, Math.round(Math.min(w / 4.5, h / 1.6))));
+      const top = Math.max(WORD_MIN, Math.round(Math.min(base(w) * zoom, h / 1.6)));
       if (fits(WORD_MIN)) return setSize(search(WORD_MIN, top));
       mirror.style.overflowWrap = 'anywhere';
       setSize(search(min, WORD_MIN));
@@ -38,6 +40,6 @@ export function useFit(box: RefObject<HTMLElement | null>, text: string, max: nu
     let live = true;
     document.fonts.ready.then(() => { if (live) measure(); });
     return () => { live = false; ro.disconnect(); mirror.remove(); };
-  }, [box, text, max, min]);
+  }, [box, text, zoom, min]);
   return size;
 }

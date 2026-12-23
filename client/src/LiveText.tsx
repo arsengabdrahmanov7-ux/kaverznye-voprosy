@@ -5,16 +5,16 @@ import { reducedMotion } from './theme.ts';
 const segmenter = 'Segmenter' in Intl ? new Intl.Segmenter('ru', { granularity: 'grapheme' }) : null;
 const split = (s: string) => (segmenter ? Array.from(segmenter.segment(s), (x) => x.segment) : Array.from(s));
 
-interface Props { text: string; sent?: boolean; caret?: boolean; max?: number; placeholder?: string }
+interface Props { text: string; sent?: boolean; caret?: boolean; zoom?: number; placeholder?: string }
 
 /** Живой ответ: новые буквы проступают чернилами, стёртые отрываются от строки и тают. */
-export function LiveText({ text, sent = false, caret = true, max = 168, placeholder }: Props) {
+export function LiveText({ text, sent = false, caret = true, zoom = 1, placeholder }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLDivElement>(null);
   const ghosts = useRef<HTMLDivElement>(null);
   const chars = useRef<{ ch: string; el: HTMLSpanElement }[]>([]);
   const cursor = useRef<HTMLSpanElement | null>(null);
-  const size = useFit(box, text, max, 14);
+  const size = useFit(box, text, zoom, 14);
 
   useLayoutEffect(() => {
     const host = line.current!;
@@ -75,7 +75,7 @@ export function LiveText({ text, sent = false, caret = true, max = 168, placehol
 
   return (
     <div className="live" ref={box} data-sent={sent || undefined}>
-      {!text && placeholder && <span className="live-placeholder">{placeholder}</span>}
+      {!text && placeholder && <span className="live-placeholder" style={{ fontSize: size }}>{placeholder}</span>}
       <div className="answer-type live-line" ref={line} style={{ fontSize: size }} data-caret={(caret && !sent) || undefined} aria-hidden="true" />
       <div className="answer-type live-ghosts" ref={ghosts} aria-hidden="true" />
       <span className="sr" aria-live="polite">{sent ? text : ''}</span>

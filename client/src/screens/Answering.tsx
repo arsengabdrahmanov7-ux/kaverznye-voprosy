@@ -10,7 +10,7 @@ function Writer({ initial }: { initial: string }) {
   const [text, setText] = useState(initial);
   const box = useRef<HTMLDivElement>(null);
   const area = useRef<HTMLTextAreaElement>(null);
-  const size = useFit(box, text || 'Пиши, все смотрят', 150, 17);
+  const size = useFit(box, text || 'Пиши, все смотрят', 1, 17);
   const last = useRef({ at: 0, timer: 0 });
   const latest = useRef(text);
 
